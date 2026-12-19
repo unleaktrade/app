@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { RFQ } from "@/types/rfq";
 import { Button } from "@/app/components/ui/button";
 import { StatusBadge } from "@/app/components/StatusBadge";
@@ -27,7 +27,7 @@ export function RFQMarketplaceCard({
     useRfqCardModel(rfq, currentUser);
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -3, scale: 1.01 }}
@@ -143,6 +143,6 @@ export function RFQMarketplaceCard({
           </Button>
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 }

@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { RFQ } from "@/types/rfq";
 import { getCardGradient, getCardBorder } from "@/app/lib/rfq-visuals";
 import { StatusBadge } from "@/app/components/StatusBadge";
@@ -31,7 +31,7 @@ export function SwimlaneView({
           if (stateCount === 0) return null;
 
           return (
-            <motion.div
+            <m.div
               key={state}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -61,7 +61,7 @@ export function SwimlaneView({
                   />
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           );
         })}
       </div>

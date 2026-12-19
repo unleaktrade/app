@@ -6,7 +6,7 @@
 import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 
 interface AdvancedOptionsProps {
   open: boolean;
@@ -35,7 +35,7 @@ export function AdvancedOptions({
       </button>
 
       {open && (
-        <motion.div
+        <m.div
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           className="mt-4 space-y-3"
@@ -54,7 +54,7 @@ export function AdvancedOptions({
           <p className="text-xs text-white/50">
             Optional intermediary who receives a fee share from settlement
           </p>
-        </motion.div>
+        </m.div>
       )}
     </div>
   );

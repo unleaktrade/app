@@ -5,14 +5,14 @@
 import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
 import { AlertCircle, Coins, Shield } from "lucide-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { StepProps } from "./types";
 
 export function StepEconomics({ mode, values, set, isLocked }: StepProps) {
   const { bondAmount, takerFeeBps } = values;
 
   return (
-    <motion.div
+    <m.div
       key="economics"
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
@@ -173,6 +173,6 @@ export function StepEconomics({ mode, values, set, isLocked }: StepProps) {
           </div>
         </>
       )}
-    </motion.div>
+    </m.div>
   );
 }

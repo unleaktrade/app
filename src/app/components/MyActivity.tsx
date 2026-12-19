@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useNavigate, useOutletContext } from "react-router";
 import { PublicKey } from "@solana/web3.js";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
@@ -197,13 +197,13 @@ export function MyActivity() {
   if (isLoading || isError) {
     return (
       <PageShell orbs={false}>
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-6 sm:mb-8"
         >
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">My Activity</h1>
-        </motion.div>
+        </m.div>
         {isError ? (
           <ErrorRetry message="Couldn't load your activity from the chain." onRetry={refetchAll} />
         ) : (
@@ -216,13 +216,13 @@ export function MyActivity() {
   if (!hasAnyActivity) {
     return (
       <PageShell>
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-6 sm:mb-8"
         >
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">My Activity</h1>
-        </motion.div>
+        </m.div>
         <ActivityEmptyState onCreateRFQ={() => setIsCreateModalOpen(true)} />
       </PageShell>
     );
@@ -230,7 +230,7 @@ export function MyActivity() {
 
   return (
     <PageShell>
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="mb-4 sm:mb-6"
@@ -239,7 +239,7 @@ export function MyActivity() {
         <p className="text-sm sm:text-base text-white/60">
           Your cockpit — what needs your attention, and everything you've done.
         </p>
-      </motion.div>
+      </m.div>
 
       <PinnedSummary
         pendingRewards={pendingRewards}

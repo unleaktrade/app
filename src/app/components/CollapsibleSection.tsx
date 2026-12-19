@@ -1,5 +1,5 @@
 import { useState, type ComponentType, type ReactNode } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { AlertCircle, ChevronDown } from "lucide-react";
 
 interface CollapsibleSectionProps {
@@ -59,20 +59,20 @@ export function CollapsibleSection({
               </span>
             )}
           </div>
-          <motion.div
+          <m.div
             animate={{ rotate: open ? 180 : 0 }}
             transition={{ duration: 0.2 }}
             className="ml-2 flex-shrink-0"
           >
             <ChevronDown className="h-5 w-5 text-white/60" />
-          </motion.div>
+          </m.div>
         </button>
         {action && <div className="flex-shrink-0">{action}</div>}
       </div>
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <m.div
             key="content"
             id={`${id}-body`}
             initial={{ height: 0, opacity: 0 }}
@@ -82,7 +82,7 @@ export function CollapsibleSection({
             className="overflow-hidden"
           >
             <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-1">{children}</div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

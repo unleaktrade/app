@@ -3,7 +3,7 @@ import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { ResponsiveModal } from "@/app/components/ResponsiveModal";
 import { Search, ChevronDown, Plus } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { Label } from "@/app/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/tabs";
 import { LISTED_SPL_TOKENS, type Token } from "@/app/lib/tokens";
@@ -144,7 +144,7 @@ export function TokenSelector({ value, onChange, label, excludeToken }: TokenSel
             <div className="max-h-[400px] overflow-y-auto space-y-1">
               <AnimatePresence>
                 {filteredTokens.map((token, index) => (
-                  <motion.button
+                  <m.button
                     key={token.mint}
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -163,7 +163,7 @@ export function TokenSelector({ value, onChange, label, excludeToken }: TokenSel
                     <div className="text-xs text-white/30 font-mono">
                       {token.mint.slice(0, 4)}...{token.mint.slice(-4)}
                     </div>
-                  </motion.button>
+                  </m.button>
                 ))}
               </AnimatePresence>
 

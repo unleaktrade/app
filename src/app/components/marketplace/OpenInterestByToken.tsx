@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { PieChart, Pie, Cell } from "recharts";
 import { PieChart as PieChartIcon, BarChart3 } from "lucide-react";
 import type { TokenBucket } from "@/app/lib/market-stats";
@@ -67,7 +67,7 @@ export function OpenInterestByToken({ buckets }: OpenInterestByTokenProps) {
           </div>
 
           {/* Chart - Animated Switch */}
-          <motion.div
+          <m.div
             key={chartType}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -122,7 +122,7 @@ export function OpenInterestByToken({ buckets }: OpenInterestByTokenProps) {
             ) : (
               <div className="space-y-2.5">
                 {buckets.map((bucket, index) => (
-                  <motion.div
+                  <m.div
                     key={bucket.mint}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -140,7 +140,7 @@ export function OpenInterestByToken({ buckets }: OpenInterestByTokenProps) {
                       <span className="text-sm font-semibold text-white">{bucket.count}</span>
                     </div>
                     <div className="h-2 bg-white/5 rounded-full overflow-hidden">
-                      <motion.div
+                      <m.div
                         initial={{ width: 0 }}
                         animate={{ width: `${(bucket.count / totalOpen) * 100}%` }}
                         transition={{ duration: 0.6, delay: index * 0.05, ease: "easeOut" }}
@@ -150,13 +150,13 @@ export function OpenInterestByToken({ buckets }: OpenInterestByTokenProps) {
                         }}
                       >
                         <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent" />
-                      </motion.div>
+                      </m.div>
                     </div>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             )}
-          </motion.div>
+          </m.div>
 
           {/* Legend: symbol · count · Σ minQuoteAmount per mint */}
           <div className="space-y-2 pt-2 border-t border-white/10">

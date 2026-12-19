@@ -7,7 +7,7 @@ import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
 import { formatTime } from "@/app/lib/rfq-form-validation";
 import { Clock } from "lucide-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { StepProps, TtlField as TtlFieldKey } from "./types";
 
 const TIME_PRESETS = [
@@ -71,7 +71,7 @@ export function StepTiming({ mode, values, set, isLocked, advancedOptions }: Ste
   const fieldProps = { values, set, isLocked };
 
   return (
-    <motion.div
+    <m.div
       key="timing"
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
@@ -139,6 +139,6 @@ export function StepTiming({ mode, values, set, isLocked, advancedOptions }: Ste
         {/* Advanced (update mode keeps it on the timing step) */}
         {mode === "update" && advancedOptions}
       </div>
-    </motion.div>
+    </m.div>
   );
 }
