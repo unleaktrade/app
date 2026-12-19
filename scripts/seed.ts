@@ -44,7 +44,6 @@ import {
   transfer,
 } from "@solana/spl-token";
 import nacl from "tweetnacl";
-import { v4 as uuidv4, parse as uuidParse } from "uuid";
 
 const {
   ComputeBudgetProgram,
@@ -151,7 +150,8 @@ function loadKeypair(path: string): KeypairT {
 }
 
 function uuidBytes(): number[] {
-  return Array.from(uuidParse(uuidv4()) as Uint8Array);
+  const hex = crypto.randomUUID().replaceAll("-", "");
+  return Array.from({ length: 16 }, (_, i) => parseInt(hex.slice(i * 2, i * 2 + 2), 16));
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

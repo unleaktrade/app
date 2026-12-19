@@ -11,7 +11,7 @@
 
 import type { PublicKey } from "@solana/web3.js";
 import type { WalletContextState } from "@solana/wallet-adapter-react";
-import nacl from "tweetnacl";
+import { ed25519 } from "@noble/curves/ed25519";
 import type { Cluster } from "@/chain/env";
 
 // Resolved per-cluster upstream URLs, injected at build time by vite.config.ts
@@ -191,7 +191,16 @@ export function verifyAttestation(
   liquidityProof: Uint8Array,
   liquidityGuardPubkey: PublicKey,
 ): boolean {
-  return nacl.sign.detached.verify(commitHash, liquidityProof, liquidityGuardPubkey.toBytes());
+  // Strict RFC 8032 verification (zip215: false), matching the on-chain
+  // Ed25519 precompile's verify_strict. @noble/curves already ships in the
+  // web3.js vendor chunk, so this adds no bytes (tweetnacl used to).
+  try {
+    return ed25519.verify(liquidityProof, commitHash, liquidityGuardPubkey.toBytes(), {
+      zip215: false,
+    });
+  } catch {
+    return false;
+  }
 }
 
 export async function fetchHealth(

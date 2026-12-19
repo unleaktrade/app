@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Keypair, PublicKey } from "@solana/web3.js";
-import nacl from "tweetnacl";
+import { generateKeyPairSync, sign as nodeSign } from "node:crypto";
 import {
   checkHeaders,
   fetchAttestation,
@@ -194,12 +194,27 @@ describe("fetchHealth", () => {
 });
 
 describe("verifyAttestation", () => {
+  // Signed with Node's own ed25519 (OpenSSL), independent of the verifier's
+  // implementation, so this is a real interop check, not a round-trip.
+  function guardKeypair() {
+    const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+    const x = publicKey.export({ format: "jwk" }).x!;
+    return { privateKey, pubkey: new PublicKey(Buffer.from(x, "base64url")) };
+  }
+
   it("accepts the guard's signature and rejects any other key or hash", () => {
-    const guard = Keypair.generate();
+    const guard = guardKeypair();
     const hash = new Uint8Array(32).fill(1);
-    const sig = nacl.sign.detached(hash, guard.secretKey);
-    expect(verifyAttestation(hash, sig, guard.publicKey)).toBe(true);
+    const sig = new Uint8Array(nodeSign(null, hash, guard.privateKey));
+    expect(verifyAttestation(hash, sig, guard.pubkey)).toBe(true);
     expect(verifyAttestation(hash, sig, Keypair.generate().publicKey)).toBe(false);
-    expect(verifyAttestation(new Uint8Array(32).fill(2), sig, guard.publicKey)).toBe(false);
+    expect(verifyAttestation(new Uint8Array(32).fill(2), sig, guard.pubkey)).toBe(false);
+  });
+
+  it("returns false (never throws) for a malformed signature", () => {
+    const guard = guardKeypair();
+    const hash = new Uint8Array(32).fill(1);
+    expect(verifyAttestation(hash, new Uint8Array(63), guard.pubkey)).toBe(false);
+    expect(verifyAttestation(hash, new Uint8Array(64), guard.pubkey)).toBe(false);
   });
 });
