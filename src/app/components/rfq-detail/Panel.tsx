@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { ReactNode } from "react";
 
 const toneBg: Record<string, string> = {
@@ -24,7 +24,7 @@ export function Panel({
   children?: ReactNode;
 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       className={`bg-gradient-to-br ${toneBg[tone] ?? toneBg.gray} border rounded-xl p-6`}
@@ -37,6 +37,6 @@ export function Panel({
         </div>
       </div>
       {children}
-    </motion.div>
+    </m.div>
   );
 }

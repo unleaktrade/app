@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { Check, X } from "lucide-react";
 import type { RFQState } from "@/types/rfq";
 import { getStatusConfig } from "@/app/lib/rfq-visuals";
@@ -37,7 +37,7 @@ function NodeCircle({
   failure: boolean;
 }) {
   return (
-    <motion.div
+    <m.div
       className={cn(
         "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[10px]",
         failure
@@ -70,7 +70,7 @@ function NodeCircle({
       ) : (
         <span className="h-1.5 w-1.5 rounded-full bg-current" />
       )}
-    </motion.div>
+    </m.div>
   );
 }
 

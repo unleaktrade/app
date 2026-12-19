@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import type { RFQ } from "@/types/rfq";
 import {
   getStateSectionGradient,
@@ -38,7 +38,7 @@ export function HorizontalGroupsView({
         if (stateCount === 0) return null;
 
         return (
-          <motion.div
+          <m.div
             key={state}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -72,7 +72,7 @@ export function HorizontalGroupsView({
                 animation; without it the `exit` below never played. */}
             <AnimatePresence initial={false}>
               {expandedStates.has(state) && (
-                <motion.div
+                <m.div
                   key="cards"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
@@ -95,10 +95,10 @@ export function HorizontalGroupsView({
                       ))}
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         );
       })}
     </div>

@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useCountdown } from "@/app/hooks/useCountdown";
 import { formatDuration } from "@/app/lib/format";
 import { ringColor } from "@/app/lib/ring-color";
@@ -48,7 +48,7 @@ export function DeadlineRing({
         />
         {/* Pulsing halo when the window is nearly closed (≤ ⅒ left). */}
         {critical && (
-          <motion.circle
+          <m.circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
@@ -60,7 +60,7 @@ export function DeadlineRing({
             transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
           />
         )}
-        <motion.circle
+        <m.circle
           cx={size / 2}
           cy={size / 2}
           r={radius}

@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { Button } from "@/app/components/ui/button";
 import { useAuth } from "@/app/providers/AuthProvider";
 import logo from "figma:asset/6d73120824de2c8c6632c71cddef1ae782b1c254.png";
@@ -29,7 +29,7 @@ export function AuthGate({ variant }: { variant: AuthGateVariant }) {
   return (
     <div className="min-h-screen bg-surface-page text-white dark flex flex-col items-center justify-center gap-6 px-6 text-center">
       <div className="relative flex items-center justify-center">
-        <motion.span
+        <m.span
           className="absolute h-24 w-24 rounded-full border-2 border-transparent border-t-cyan-400/80 border-r-purple-500/60"
           animate={{ rotate: 360 }}
           transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}

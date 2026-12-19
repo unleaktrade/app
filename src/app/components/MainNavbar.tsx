@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "motion/react";
+import { m, AnimatePresence } from "motion/react";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 import { Button } from "@/app/components/ui/button";
 import { ClusterSwitcher } from "@/app/components/ClusterSwitcher";
@@ -17,7 +17,7 @@ import {
   ChevronRight,
   ShieldCheck,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import logo from "figma:asset/6d73120824de2c8c6632c71cddef1ae782b1c254.png";
 
 export type DashboardView = "marketplace" | "my-activity" | "transparency";
@@ -49,8 +49,84 @@ const NAV_ITEMS: Array<{
   },
 ];
 
+const ACTIVE_NAV_SPRING = { type: "spring", bounce: 0.2, duration: 0.6 } as const;
+const INSTANT = { duration: 0 } as const;
+
+interface IndicatorBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Snap without a tween (first paint, resize, font swap) — only a view change slides. */
+  instant: boolean;
+}
+
+/**
+ * Measures the active nav button inside `containerRef` so a single indicator
+ * can slide between items. This replaces a shared-layout `layoutId`, which
+ * needs LazyMotion's `domMax` feature bundle; animating `x`/`width` works with
+ * `domAnimation`. Both are positional keys, so `reducedMotion="user"` snaps
+ * them instantly, exactly as it skipped the old layout animation.
+ */
+function useActiveIndicator(activeId: DashboardView) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef(new Map<DashboardView, HTMLButtonElement>());
+  const lastActive = useRef<DashboardView | null>(null);
+  const [box, setBox] = useState<IndicatorBox | null>(null);
+
+  useLayoutEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const slide = lastActive.current !== null && lastActive.current !== activeId;
+    lastActive.current = activeId;
+
+    const measure = (instant: boolean) => {
+      const el = itemRefs.current.get(activeId);
+      // Below `lg` the rail is display:none, so offsets read 0 — hide until visible.
+      if (!el || el.offsetWidth === 0) {
+        setBox(null);
+        return;
+      }
+      const next = {
+        x: el.offsetLeft,
+        y: el.offsetTop,
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+      };
+      setBox((prev) =>
+        prev &&
+        prev.x === next.x &&
+        prev.y === next.y &&
+        prev.width === next.width &&
+        prev.height === next.height
+          ? prev
+          : { ...next, instant: instant || prev === null },
+      );
+    };
+
+    measure(!slide);
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => measure(true));
+    observer.observe(container);
+    itemRefs.current.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [activeId]);
+
+  const registerItem = (id: DashboardView) => (el: HTMLButtonElement | null) => {
+    if (el) itemRefs.current.set(id, el);
+    else itemRefs.current.delete(id);
+  };
+
+  return { containerRef, registerItem, box };
+}
+
 export function MainNavbar({ currentView, onNavigate, onCreateRFQ }: MainNavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const {
+    containerRef: navRailRef,
+    registerItem,
+    box: indicator,
+  } = useActiveIndicator(currentView);
 
   // Keyboard dismissal for the mobile menu: the backdrop is decorative (see
   // aria-hidden below), so Escape is the non-pointer way out besides the X.
@@ -80,7 +156,7 @@ export function MainNavbar({ currentView, onNavigate, onCreateRFQ }: MainNavbarP
 
   return (
     <>
-      <motion.nav
+      <m.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         className="fixed top-0 left-0 right-0 z-50 bg-surface-page/80 backdrop-blur-xl border-b border-white/10"
@@ -99,22 +175,27 @@ export function MainNavbar({ currentView, onNavigate, onCreateRFQ }: MainNavbarP
                 </span>
               </button>
 
-              <div className="hidden lg:flex items-center gap-1">
+              <div ref={navRailRef} className="relative hidden lg:flex items-center gap-1">
+                {indicator && (
+                  <m.div
+                    aria-hidden="true"
+                    data-testid="active-nav-indicator"
+                    className="pointer-events-none absolute left-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 rounded-lg"
+                    style={{ top: indicator.y, height: indicator.height }}
+                    initial={false}
+                    animate={{ x: indicator.x, width: indicator.width }}
+                    transition={indicator.instant ? INSTANT : ACTIVE_NAV_SPRING}
+                  />
+                )}
                 {NAV_ITEMS.map((item) => {
                   const Icon = item.icon;
                   return (
                     <button
                       key={item.id}
+                      ref={registerItem(item.id)}
                       onClick={() => handleNavigate(item.id)}
                       className="relative px-4 py-2 rounded-lg text-sm font-medium transition-colors"
                     >
-                      {currentView === item.id && (
-                        <motion.div
-                          layoutId="activeNav"
-                          className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 rounded-lg"
-                          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                        />
-                      )}
                       <span
                         className={`relative flex items-center gap-2 ${
                           currentView === item.id ? "text-white" : "text-white/60 hover:text-white"
@@ -160,7 +241,7 @@ export function MainNavbar({ currentView, onNavigate, onCreateRFQ }: MainNavbarP
               >
                 <AnimatePresence mode="wait">
                   {mobileMenuOpen ? (
-                    <motion.div
+                    <m.div
                       key="close"
                       initial={{ rotate: -90, opacity: 0 }}
                       animate={{ rotate: 0, opacity: 1 }}
@@ -168,9 +249,9 @@ export function MainNavbar({ currentView, onNavigate, onCreateRFQ }: MainNavbarP
                       transition={{ duration: 0.2 }}
                     >
                       <X className="h-5 w-5 text-white" />
-                    </motion.div>
+                    </m.div>
                   ) : (
-                    <motion.div
+                    <m.div
                       key="menu"
                       initial={{ rotate: 90, opacity: 0 }}
                       animate={{ rotate: 0, opacity: 1 }}
@@ -178,14 +259,14 @@ export function MainNavbar({ currentView, onNavigate, onCreateRFQ }: MainNavbarP
                       transition={{ duration: 0.2 }}
                     >
                       <Menu className="h-5 w-5 text-white" />
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </button>
             </div>
           </div>
         </div>
-      </motion.nav>
+      </m.nav>
 
       {/* Backdrop + drawer entrances are CSS-driven (tw-animate-css) so a
           stalled JS tween can never leave the menu invisible or offscreen;

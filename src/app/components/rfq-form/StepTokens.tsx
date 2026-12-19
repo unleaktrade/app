@@ -7,7 +7,7 @@ import { Separator } from "@/app/components/ui/separator";
 import { TokenSelector } from "@/app/components/TokenSelector";
 import { calculateImpliedPrice } from "@/app/lib/rfq-form-validation";
 import { ArrowDown, Coins } from "lucide-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { StepProps } from "./types";
 
 export function StepTokens({ mode, values, set, isLocked }: StepProps) {
@@ -15,7 +15,7 @@ export function StepTokens({ mode, values, set, isLocked }: StepProps) {
   const impliedPrice = calculateImpliedPrice(baseAmount, minQuoteAmount);
 
   return (
-    <motion.div
+    <m.div
       key="tokens"
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
@@ -114,7 +114,7 @@ export function StepTokens({ mode, values, set, isLocked }: StepProps) {
         </div>
 
         {impliedPrice && baseToken && quoteToken && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20"
@@ -136,9 +136,9 @@ export function StepTokens({ mode, values, set, isLocked }: StepProps) {
                 </>
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 }

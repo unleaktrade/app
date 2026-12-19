@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 import { ArrowLeft, Sparkles, Shield, Zap } from "lucide-react";
@@ -27,7 +27,7 @@ export function WalletConnect() {
   return (
     <main className="min-h-screen bg-surface-page text-white dark relative overflow-hidden">
       <div className="absolute inset-0 overflow-hidden">
-        <motion.div
+        <m.div
           className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl"
           // Promote to its own compositor layer so the 48px-blurred bitmap is
           // rasterized once and only transform/opacity are animated (GPU-only).
@@ -37,13 +37,13 @@ export function WalletConnect() {
           animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div
+        <m.div
           className="absolute top-1/3 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"
           style={{ willChange: "transform, opacity" }}
           animate={{ scale: [1.2, 1, 1.2], opacity: [0.4, 0.6, 0.4] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div
+        <m.div
           className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-cyan-400/20 rounded-full blur-3xl"
           style={{ willChange: "transform, opacity" }}
           animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.5, 0.3] }}
@@ -52,13 +52,13 @@ export function WalletConnect() {
       </div>
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-12">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-center mb-12"
         >
-          <motion.img
+          <m.img
             src={logo}
             alt="UnleakTrade Logo"
             className="h-24 w-24 sm:h-32 sm:w-32 mx-auto mb-6"
@@ -79,9 +79,9 @@ export function WalletConnect() {
           <p className="text-base sm:text-lg text-white/60 max-w-md mx-auto">
             Zero-Knowledge OTC Trading on Solana
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -97,7 +97,7 @@ export function WalletConnect() {
               </div>
 
               <div className="space-y-4 mb-8">
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4 }}
@@ -110,9 +110,9 @@ export function WalletConnect() {
                     <div className="font-semibold text-white/90">Zero-Knowledge Privacy</div>
                     <div className="text-sm text-white/50">Trade confidentially with ZK proofs</div>
                   </div>
-                </motion.div>
+                </m.div>
 
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.5 }}
@@ -125,9 +125,9 @@ export function WalletConnect() {
                     <div className="font-semibold text-white/90">Lightning Fast</div>
                     <div className="text-sm text-white/50">Powered by Solana's speed</div>
                   </div>
-                </motion.div>
+                </m.div>
 
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.6 }}
@@ -140,17 +140,17 @@ export function WalletConnect() {
                     <div className="font-semibold text-white/90">Professional Grade</div>
                     <div className="text-sm text-white/50">Built for whales and pro traders</div>
                   </div>
-                </motion.div>
+                </m.div>
               </div>
 
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7 }}
                 className="flex justify-center"
               >
                 <WalletMultiButton />
-              </motion.div>
+              </m.div>
 
               <div className="relative my-6">
                 <div className="absolute inset-0 flex items-center">
@@ -159,11 +159,7 @@ export function WalletConnect() {
                 <div className="relative flex justify-center text-xs"></div>
               </div>
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-              >
+              <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
                 <a
                   href={LANDING_URL}
                   target="_blank"
@@ -173,12 +169,12 @@ export function WalletConnect() {
                   <ArrowLeft className="h-4 w-4" />
                   Back to Landing Page
                 </a>
-              </motion.div>
+              </m.div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
@@ -187,7 +183,7 @@ export function WalletConnect() {
           <p className="text-xs text-white/30">
             By connecting, you agree to our Terms of Service and Privacy Policy
           </p>
-        </motion.div>
+        </m.div>
       </div>
     </main>
   );

@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { lazy, Suspense, useMemo } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import type { RFQ } from "@/types/rfq";
@@ -87,7 +87,7 @@ export function Marketplace({ onQuoteRFQ, onViewRFQ, onEditRFQ }: MarketplacePro
   return (
     <PageShell>
       {/* Hero Section */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="mb-6 sm:mb-8"
@@ -96,7 +96,7 @@ export function Marketplace({ onQuoteRFQ, onViewRFQ, onEditRFQ }: MarketplacePro
         <p className="text-base sm:text-lg text-white/60">
           {isLoading ? "Loading RFQs…" : `${sortedRFQs.length} RFQs available`}
         </p>
-      </motion.div>
+      </m.div>
 
       {/* Stats */}
       <MarketStatsCards stats={stats} />

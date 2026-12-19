@@ -7,7 +7,7 @@
 import type { ReactNode } from "react";
 import { formatTime, calculateImpliedPrice } from "@/app/lib/rfq-form-validation";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { RFQFormMode, RFQFormValues, TtlField } from "./types";
 
 const PHASES: { label: string; field: TtlField }[] = [
@@ -193,7 +193,7 @@ export function StepReview({ mode, values, advancedOptions }: StepReviewProps) {
   );
 
   return (
-    <motion.div
+    <m.div
       key="review"
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
@@ -212,6 +212,6 @@ export function StepReview({ mode, values, advancedOptions }: StepReviewProps) {
       </div>
 
       {mode === "create" ? <div className="space-y-4">{sections}</div> : sections}
-    </motion.div>
+    </m.div>
   );
 }

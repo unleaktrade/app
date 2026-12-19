@@ -1,5 +1,5 @@
 import { RouterProvider } from "react-router";
-import { MotionConfig } from "motion/react";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import { router } from "@/app/routes";
 import { WalletProviders } from "@/app/providers/WalletProviders";
 import { AppShell } from "@/app/AppShell";
@@ -10,9 +10,11 @@ function App() {
     <ErrorBoundary>
       <AppShell>
         <MotionConfig reducedMotion="user">
-          <WalletProviders>
-            <RouterProvider router={router} />
-          </WalletProviders>
+          <LazyMotion features={domAnimation} strict>
+            <WalletProviders>
+              <RouterProvider router={router} />
+            </WalletProviders>
+          </LazyMotion>
         </MotionConfig>
       </AppShell>
     </ErrorBoundary>
