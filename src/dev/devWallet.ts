@@ -12,7 +12,7 @@
 // dev server (never `vite build`), so this can't leak into a production
 // bundle even if the env var is set by mistake.
 import { Keypair, Transaction, VersionedTransaction } from "@solana/web3.js";
-import nacl from "tweetnacl";
+import { ed25519 } from "@noble/curves/ed25519";
 
 declare const __DEV_WALLETS__: { label: string; secretKey: number[] }[];
 
@@ -107,7 +107,7 @@ function makeDevWallet(label: string, secretKey: number[]) {
         signMessage: async (...inputs: { message: Uint8Array }[]) =>
           inputs.map(({ message }) => ({
             signedMessage: message,
-            signature: nacl.sign.detached(message, keypair.secretKey),
+            signature: ed25519.sign(message, keypair.secretKey.slice(0, 32)),
           })),
       },
       "solana:signTransaction": {
