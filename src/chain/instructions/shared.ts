@@ -10,14 +10,18 @@ import type { Connection, PublicKey, Transaction } from "@solana/web3.js";
 import type { WalletContextState } from "@solana/wallet-adapter-react";
 import type { QueryClient } from "@tanstack/react-query";
 import { PublicKey as Web3PublicKey } from "@solana/web3.js";
-import { v4 as uuidv4, parse as uuidParse } from "uuid";
 import { env } from "@/chain/env";
 import { sendAndConfirmWithToast } from "@/chain/tx";
 import type { FacilitatorUpdate as ChainFacilitatorUpdate } from "@/types/rfq";
 
-/** Fresh 16-byte RFQ uuid seed (mirrors scripts/seed.ts `uuidBytes`). */
+/**
+ * Fresh 16-byte RFQ uuid seed: the bytes of a random v4 UUID (mirrors
+ * scripts/seed.ts `uuidBytes`). Uses the platform `crypto.randomUUID` rather
+ * than the `uuid` package, which would only duplicate it in the bundle.
+ */
 export function newRfqUuid(): Uint8Array {
-  return Uint8Array.from(uuidParse(uuidv4()));
+  const hex = crypto.randomUUID().replaceAll("-", "");
+  return Uint8Array.from({ length: 16 }, (_, i) => parseInt(hex.slice(i * 2, i * 2 + 2), 16));
 }
 
 /**

@@ -11,7 +11,6 @@ import {
 import { useWallet } from "@solana/wallet-adapter-react";
 import type { PublicKey } from "@solana/web3.js";
 import bs58 from "bs58";
-import { v4 as uuidv4 } from "uuid";
 import { toast } from "sonner";
 import { captureError } from "@/app/telemetry";
 import { STORAGE_PREFIX, shouldAttemptRestore } from "@/app/providers/authSession";
@@ -177,7 +176,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const challenge = `UnleakTrade sign-in nonce=${uuidv4()} ts=${Date.now()}`;
+    const challenge = `UnleakTrade sign-in nonce=${crypto.randomUUID()} ts=${Date.now()}`;
     setState({ status: "pending", publicKey, challenge });
 
     (async () => {
